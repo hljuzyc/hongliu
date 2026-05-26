@@ -1,0 +1,425 @@
+/* 红柳社团 · 增强样式（弹窗 / 参考资料 / 警告条） */
+
+/* 顶部数据说明条 */
+.data-banner {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 36px;
+    background: linear-gradient(90deg, #c8102e, #d4a574);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px;
+    padding: 0 60px 0 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    z-index: 1100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.data-banner span:first-child { font-size: 16px; }
+.banner-close {
+    position: absolute;
+    right: 16px;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+.banner-close:hover { background: rgba(255,255,255,0.3); }
+body.has-banner .top-nav { top: 36px; }
+body.has-banner .cloud-decoration { top: 116px; }
+body.has-banner .section { padding-top: 156px; }
+body.has-banner #home { padding-top: 116px; }
+
+/* 历届成员页警告条 */
+.warning-box {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    background: linear-gradient(135deg, rgba(255, 217, 61, 0.15), rgba(200, 16, 46, 0.1));
+    border-left: 4px solid var(--accent-3);
+    border-radius: 8px;
+    padding: 18px 24px;
+    color: var(--text-light);
+}
+.warning-box strong {
+    color: var(--accent-3);
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+}
+.warning-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-mid);
+}
+.warning-box code {
+    background: rgba(0,0,0,0.4);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--accent-1);
+    font-family: 'Consolas', monospace;
+}
+
+/* 成员卡新增 college 字段样式 */
+.member-college {
+    font-size: 13px;
+    color: var(--gold-light);
+    line-height: 1.5;
+    margin-bottom: 10px;
+    padding: 4px 8px;
+    background: rgba(212, 165, 116, 0.08);
+    border-radius: 4px;
+}
+
+.node-tag {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--accent-1);
+    letter-spacing: 1px;
+}
+
+/* 乐器按钮组 */
+.inst-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 14px;
+}
+.inst-play, .inst-detail {
+    padding: 6px 14px;
+    background: rgba(212, 165, 116, 0.2);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--gold-light);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.inst-play:hover, .inst-detail:hover {
+    background: rgba(212, 165, 116, 0.4);
+    transform: scale(1.05);
+}
+.inst-detail { background: rgba(78, 205, 196, 0.2); color: var(--accent-1); }
+
+/* 活动卡 */
+.activity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--text-mid);
+}
+.activity-more {
+    margin-top: 6px;
+    padding: 8px 18px;
+    background: rgba(200, 16, 46, 0.2);
+    border: 1px solid var(--primary);
+    color: var(--primary-light);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+.activity-more:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateX(5px);
+}
+.activity-card { cursor: pointer; }
+
+/* 弹窗 */
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+}
+.modal-overlay.show { display: flex; animation: fadeInUp 0.3s ease; }
+.modal-box {
+    background: linear-gradient(135deg, #1a1f3a 0%, #2a1a3a 100%);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 50px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(212, 165, 116, 0.2);
+    position: relative;
+}
+.modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212, 165, 116, 0.3);
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 10;
+}
+.modal-close:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    transform: rotate(90deg);
+}
+
+.modal-title {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(212, 165, 116, 0.2);
+}
+.modal-icon {
+    font-size: 60px;
+    width: 90px; height: 90px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--primary), var(--gold));
+    border-radius: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 10px 30px rgba(200, 16, 46, 0.4);
+}
+.modal-title h2 {
+    font-size: 32px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+.modal-subtitle {
+    color: var(--text-mid);
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.modal-disclaimer {
+    background: rgba(255, 217, 61, 0.1);
+    border-left: 3px solid var(--accent-3);
+    color: var(--accent-3);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.modal-section-title {
+    color: var(--gold-light);
+    font-size: 20px;
+    margin: 24px 0 14px;
+    padding-left: 14px;
+    border-left: 4px solid var(--primary);
+    letter-spacing: 2px;
+}
+.modal-tip {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-weight: 400;
+    margin-left: 8px;
+}
+.modal-text {
+    color: var(--text-light);
+    line-height: 2;
+    font-size: 15px;
+    text-align: justify;
+}
+.modal-list {
+    list-style: none;
+    margin-top: 8px;
+}
+.modal-list li {
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.7;
+    border-left: 3px solid rgba(212, 165, 116, 0.4);
+}
+.modal-list.achievements li {
+    border-left-color: var(--gold);
+    color: var(--gold-light);
+}
+.modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+.modal-info-grid > div {
+    background: rgba(212, 165, 116, 0.08);
+    border: 1px solid rgba(212, 165, 116, 0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+}
+.modal-info-grid b {
+    display: block;
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+.modal-info-grid span {
+    color: var(--text-light);
+    font-size: 14px;
+}
+.modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+.modal-tags span {
+    padding: 6px 14px;
+    background: rgba(78, 205, 196, 0.15);
+    border: 1px solid var(--accent-1);
+    color: var(--accent-1);
+    border-radius: 4px;
+    font-size: 13px;
+}
+.modal-footer {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(212, 165, 116, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+}
+.modal-link-btn {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    border: 1px solid var(--gold);
+}
+.modal-link-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(200, 16, 46, 0.4);
+}
+
+/* 参考资料 */
+.references-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.ref-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(78, 205, 196, 0.06));
+    border: 1px solid rgba(78, 205, 196, 0.3);
+    border-radius: 12px;
+    padding: 24px;
+    text-decoration: none;
+    color: var(--text-light);
+    transition: all 0.3s;
+    display: block;
+}
+.ref-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-1);
+    box-shadow: 0 15px 40px rgba(78, 205, 196, 0.2);
+    background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(212, 165, 116, 0.08));
+}
+.ref-icon { font-size: 36px; margin-bottom: 12px; }
+.ref-source {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(200, 16, 46, 0.2);
+    border: 1px solid var(--primary);
+    color: var(--primary-light);
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    margin-right: 6px;
+}
+.ref-type {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(78, 205, 196, 0.15);
+    border: 1px solid var(--accent-1);
+    color: var(--accent-1);
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+.ref-title {
+    font-size: 16px;
+    color: var(--gold-light);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    min-height: 50px;
+}
+.ref-go {
+    color: var(--accent-1);
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(78, 205, 196, 0.3);
+}
+
+/* 参考资料分组 */
+.ref-group {
+    max-width: 1400px;
+    margin: 0 auto 40px;
+}
+.ref-group-title {
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 18px;
+    padding-left: 16px;
+    border-left: 4px solid var(--primary);
+    letter-spacing: 3px;
+}
+.ref-group-count {
+    color: var(--text-dim);
+    font-size: 14px;
+    font-weight: 400;
+    margin-left: 10px;
+}
+.ref-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.ref-offline {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(78, 205, 196, 0.2);
+    border: 1px solid var(--accent-1);
+    color: var(--accent-1);
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    margin-left: 6px;
+}
+.ref-online {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(255, 217, 61, 0.15);
+    border: 1px solid var(--accent-3);
+    color: var(--accent-3);
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    margin-left: 6px;
+}

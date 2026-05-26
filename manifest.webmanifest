@@ -1,0 +1,32 @@
+{
+  "name": "红柳民族团结进步教育工作室",
+  "short_name": "红柳工作室",
+  "description": "黑龙江大学红柳民族团结进步教育工作室 · 校级民族团结进步教育平台",
+  "start_url": "./红柳平台.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1628",
+  "theme_color": "#c8102e",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

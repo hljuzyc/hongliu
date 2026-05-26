@@ -1,0 +1,62 @@
+{
+  "name": "hongliu-platform",
+  "productName": "红柳民族团结进步教育工作室",
+  "version": "1.0.0",
+  "description": "黑龙江大学红柳民族团结进步教育工作室 · 桌面版",
+  "main": "electron/main.js",
+  "author": "红柳工作室",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable --x64",
+    "icons": "node tools/make-icons.js"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.hlju.hongliu",
+    "productName": "红柳工作室",
+    "asar": true,
+    "directories": {
+      "output": "dist-app",
+      "buildResources": "icons"
+    },
+    "files": [
+      "红柳平台.html",
+      "css/**/*",
+      "js/**/*",
+      "assets/**/*",
+      "refs/**/*",
+      "icons/**/*",
+      "manifest.webmanifest",
+      "service-worker.js",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icons/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "zip", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "红柳工作室",
+      "installerIcon": "icons/icon.ico",
+      "uninstallerIcon": "icons/icon.ico",
+      "installerHeaderIcon": "icons/icon.ico",
+      "language": "2052"
+    },
+    "portable": {
+      "artifactName": "红柳工作室-便携版-${version}.exe"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红柳民族团结进步教育工作室 · 黑龙江大学</title>
+
+    <!-- PWA 配置 -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#c8102e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="红柳工作室">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="shortcut icon" href="icons/icon-32.png">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/extras.css">
+    <script>
+      // 注册 service worker（仅 https 或 localhost 生效，且非 file:// 协议）
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+        });
+      }
+    </script>
+</head>
+<body>
+    <div class="ethnic-pattern-bg"></div>
+    <div class="cloud-decoration"></div>
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <div class="nav-logo">
+            <div class="logo-icon">红柳</div>
+            <div class="logo-text">
+                <h1>红柳民族团结进步教育工作室</h1>
+                <p>黑龙江大学 · 校党委学生工作部</p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li data-section="home" class="active">首页</li>
+            <li data-section="about">社团简介</li>
+            <li data-section="structure">组织架构</li>
+            <li data-section="members">历届成员</li>
+            <li data-section="instruments">民族乐器</li>
+            <li data-section="activities">特色活动</li>
+            <li data-section="honors">荣誉墙</li>
+            <li data-section="references">参考资料</li>
+            <li data-section="join">加入我们</li>
+        </ul>
+        <div class="nav-time" id="navTime"></div>
+    </nav>
+
+    <!-- 首页 -->
+    <section id="home" class="section active">
+        <div class="home-bg"></div>
+        <div class="home-particles" id="particles"></div>
+        <div class="home-content">
+            <div class="home-title-wrap">
+                <h1 class="home-title">红柳</h1>
+                <h2 class="home-subtitle">民族团结进步教育工作室</h2>
+                <div class="home-divider"></div>
+                <p class="home-slogan">扎根黑土 · 同心绽放 · 铸牢中华民族共同体意识</p>
+                <p class="home-est">成立于 2017 年 3 月 · 黑龙江大学 · 党委学生工作部（学生处、武装部）</p>
+            </div>
+            <div class="home-stats">
+                <div class="stat-card"><div class="stat-num" data-target="56">0</div><div class="stat-label">民族文化</div></div>
+                <div class="stat-card"><div class="stat-num" data-target="24">0</div><div class="stat-label">第十届成员</div></div>
+                <div class="stat-card"><div class="stat-num" data-target="10">0</div><div class="stat-label">届传承</div></div>
+                <div class="stat-card"><div class="stat-num" data-target="17">0</div><div class="stat-label">+ 公开报道</div></div>
+            </div>
+        </div>
+        <div class="scroll-hint">点击导航浏览 · ← → 切换 · F 全屏</div>
+    </section>
+
+    <!-- 社团简介 -->
+    <section id="about" class="section">
+        <h2 class="section-title">社团简介</h2>
+        <div class="about-container">
+            <div class="about-card">
+                <div class="about-icon">⚘</div>
+                <h3>社团宗旨</h3>
+                <p>促进校园民族团结、传播多元文化，致力于铸牢中华民族共同体意识。社团成员来自不同民族，通过理论宣讲、文化传承、实践帮扶、校地共建等多种形式，推动各民族师生交往交流交融。</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">❀</div>
+                <h3>社团名称由来</h3>
+                <p>"红柳"——生长于戈壁、扎根于黑土的坚韧植物，象征各民族同学如红柳般紧密相连、同心向阳。寓意各民族师生在校园中扎根成长，绽放团结之花。</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">✦</div>
+                <h3>组织归属</h3>
+                <p>隶属于黑龙江大学党委学生工作部（学生处、武装部），成立于 2017 年 3 月，是以"铸牢中华民族共同体意识，加强各民族交往交流交融"为宗旨的校级民族团结进步教育工作室，聚焦各民族学生成长成才需求的育人平台。</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">★</div>
+                <h3>发展历程 · 主要荣誉</h3>
+                <ul class="timeline">
+                    <li><span>2017.03</span>红柳工作室正式成立</li>
+                    <li><span>2020.10</span>省青年志愿服务项目大赛 金奖</li>
+                    <li><span>2020.12</span>全国青年志愿服务项目大赛 铜奖</li>
+                    <li><span>2024.01</span>省民族团结进步示范单位（学校层面）</li>
+                    <li><span>2024.09</span>第九届成员纳新</li>
+                    <li><span>2025.07</span>2025 暑期"三下乡"红柳实践团出征</li>
+                    <li><span>2025.12</span>全省民族团结进步模范集体（省委省政府表彰）</li>
+                    <li><span>2026.01</span>全国民族团结进步示范单位（含红柳成果）</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 组织架构 (JS 渲染，点击弹窗) -->
+    <section id="structure" class="section">
+        <h2 class="section-title">组织架构</h2>
+        <p class="section-hint">主席团 + 6 大部门 · 来源 <a href="https://xgb.hlju.edu.cn/info/1029/1336.htm" target="_blank" style="color:var(--accent-1);">学工部 · 红柳换届大会公告</a> ｜ 点击卡片查看部门详情</p>
+        <div class="structure-tree" id="structureTree"></div>
+    </section>
+
+    <!-- 历届成员 -->
+    <section id="members" class="section">
+        <h2 class="section-title">历届成员</h2>
+        <div class="members-tabs" id="membersTabs"></div>
+        <div class="members-content" id="membersContent"></div>
+    </section>
+
+    <!-- 民族乐器 -->
+    <section id="instruments" class="section">
+        <h2 class="section-title">少数民族乐器 · 点击聆听</h2>
+        <p class="section-hint">点击乐器播放合成声音，再次点击查看详细介绍</p>
+        <div class="instruments-grid" id="instrumentsGrid"></div>
+        <div class="now-playing" id="nowPlaying">
+            <div class="np-icon">♪</div>
+            <div class="np-text">未播放</div>
+        </div>
+    </section>
+
+    <!-- 特色活动 (JS 渲染) -->
+    <section id="activities" class="section">
+        <h2 class="section-title">特色活动</h2>
+        <p class="section-hint">点击卡片查看详情 · 部分项目数据来自公开报道，详细信息请以参考资料原文为准</p>
+        <div class="activities-grid" id="activitiesGrid"></div>
+    </section>
+
+    <!-- 荣誉墙 (JS 渲染) -->
+    <section id="honors" class="section">
+        <h2 class="section-title">荣誉墙</h2>
+        <p class="section-hint">点击查看获奖详情</p>
+        <div class="honors-grid" id="honorsGrid"></div>
+    </section>
+
+    <!-- 参考资料 -->
+    <section id="references" class="section">
+        <h2 class="section-title">参考资料 · 公开报道</h2>
+        <p class="section-hint">以下为黑龙江大学红柳民族团结进步教育工作室的公开报道与官方信息源 · 点击卡片跳转</p>
+        <div class="references-grid" id="referencesGrid"></div>
+    </section>
+
+    <!-- 加入我们 -->
+    <section id="join" class="section">
+        <h2 class="section-title">加入我们</h2>
+        <div class="join-container">
+            <div class="join-left">
+                <h3>红柳，等你扎根</h3>
+                <p class="join-desc">不论你来自哪个民族，不论你是否有特长，只要心怀团结、热爱文化，红柳的大门永远为你敞开。</p>
+                <ul class="join-points">
+                    <li>✓ 全校 56 个民族同学的交流家园</li>
+                    <li>✓ 丰富的文艺、体育、实践活动</li>
+                    <li>✓ 完善的成员培养与晋升机制</li>
+                    <li>✓ 与边疆高校的深度共建机会</li>
+                    <li>✓ 综合素质学分认定 / 评优加分</li>
+                </ul>
+            </div>
+            <div class="join-right">
+                <div class="qr-card">
+                    <div class="qr-placeholder"><div class="qr-pattern"></div></div>
+                    <p>扫码关注红柳公众号</p>
+                </div>
+                <div class="contact-info">
+                    <p><b>纳新时间：</b>每年 9 月开学季</p>
+                    <p><b>办公地址：</b>黑龙江大学学生活动中心</p>
+                    <p><b>主管单位：</b>校党委学生工作部</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>© 2017-2026 黑龙江大学红柳民族团结进步教育工作室</p>
+            <p>Heilongjiang University · Hongliu Studio for Ethnic Unity Education</p>
+        </div>
+    </section>
+
+    <!-- 通用详情弹窗 -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/members.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* 红柳社团 · 动画 + 民族纹样背景 */
+
+/* ============ 关键帧动画 ============ */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(200, 16, 46, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(200, 16, 46, 0.8), 0 0 60px rgba(212, 165, 116, 0.4); }
+}
+
+@keyframes title-glow {
+    0%, 100% { filter: drop-shadow(0 0 30px rgba(200, 16, 46, 0.5)); }
+    50% { filter: drop-shadow(0 0 50px rgba(212, 165, 116, 0.8)); }
+}
+
+@keyframes float-up {
+    from { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    to { transform: translateY(-100px) translateX(50px); opacity: 0; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -10px); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes playing-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+@keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ============ 民族大团结纹样背景 ============ */
+/* 八角星 + 缠枝纹 + 牡丹团花 - 用 CSS 渐变绘制 */
+.ethnic-pattern-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-color: #0a0e27;
+    background-image:
+        /* 主色团彩光 */
+        radial-gradient(ellipse at 10% 10%, rgba(255, 77, 109, 0.18) 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 20%, rgba(255, 217, 61, 0.12) 0%, transparent 40%),
+        radial-gradient(ellipse at 80% 90%, rgba(78, 205, 196, 0.12) 0%, transparent 40%),
+        radial-gradient(ellipse at 20% 80%, rgba(212, 165, 116, 0.15) 0%, transparent 40%),
+        /* 八角星纹（蒙古/维吾尔） */
+        repeating-conic-gradient(
+            from 0deg at 25% 25%,
+            rgba(212, 165, 116, 0.04) 0deg 22.5deg,
+            transparent 22.5deg 45deg
+        ),
+        repeating-conic-gradient(
+            from 0deg at 75% 75%,
+            rgba(200, 16, 46, 0.04) 0deg 22.5deg,
+            transparent 22.5deg 45deg
+        );
+}
+
+/* 顶部祥云装饰条 */
+.cloud-decoration {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            var(--primary) 0px,
+            var(--primary) 30px,
+            var(--gold) 30px,
+            var(--gold) 60px,
+            var(--accent-1) 60px,
+            var(--accent-1) 90px,
+            var(--accent-3) 90px,
+            var(--accent-3) 120px
+        );
+    opacity: 0.4;
+    z-index: 999;
+}
+
+/* 民族风边角装饰 */
+.section::before {
+    content: "";
+    position: absolute;
+    top: 100px;
+    left: 30px;
+    width: 80px;
+    height: 80px;
+    background-image:
+        radial-gradient(circle at center, var(--primary) 8%, transparent 9%),
+        conic-gradient(from 0deg, var(--gold) 0deg 45deg, transparent 45deg 90deg, var(--gold) 90deg 135deg, transparent 135deg 180deg, var(--gold) 180deg 225deg, transparent 225deg 270deg, var(--gold) 270deg 315deg, transparent 315deg 360deg);
+    border-radius: 50%;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.section::after {
+    content: "";
+    position: absolute;
+    top: 100px;
+    right: 30px;
+    width: 80px;
+    height: 80px;
+    background-image:
+        radial-gradient(circle at center, var(--primary) 8%, transparent 9%),
+        conic-gradient(from 22.5deg, var(--gold) 0deg 45deg, transparent 45deg 90deg, var(--gold) 90deg 135deg, transparent 135deg 180deg, var(--gold) 180deg 225deg, transparent 225deg 270deg, var(--gold) 270deg 315deg, transparent 315deg 360deg);
+    border-radius: 50%;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* ============ 首页中央团花光环 ============ */
+#home::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background:
+        conic-gradient(from 0deg,
+            rgba(200, 16, 46, 0.08) 0deg,
+            rgba(212, 165, 116, 0.08) 45deg,
+            rgba(78, 205, 196, 0.08) 90deg,
+            rgba(255, 217, 61, 0.08) 135deg,
+            rgba(255, 138, 101, 0.08) 180deg,
+            rgba(168, 230, 207, 0.08) 225deg,
+            rgba(255, 107, 107, 0.08) 270deg,
+            rgba(212, 165, 116, 0.08) 315deg,
+            rgba(200, 16, 46, 0.08) 360deg
+        );
+    border-radius: 50%;
+    z-index: 0;
+    animation: rotate-slow 60s linear infinite;
+    filter: blur(20px);
+}
+
+#home::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            transparent 0deg 10deg,
+            rgba(212, 165, 116, 0.05) 10deg 12deg
+        );
+    border-radius: 50%;
+    z-index: 0;
+    animation: rotate-slow 80s linear infinite reverse;
+}
+
+/* ============ 数字滚动 ============ */
+@keyframes count-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.stat-num.animated {
+    animation: count-up 0.6s ease;
+}
+
+/* ============ 各 section 进入动画 ============ */
+.section.active .section-title {
+    animation: fadeInUp 0.6s ease;
+}
+
+.section.active .about-card,
+.section.active .tree-node,
+.section.active .member-card,
+.section.active .instrument-card,
+.section.active .activity-card,
+.section.active .honor-card {
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.section.active .about-card:nth-child(1) { animation-delay: 0.1s; }
+.section.active .about-card:nth-child(2) { animation-delay: 0.2s; }
+.section.active .about-card:nth-child(3) { animation-delay: 0.3s; }
+.section.active .about-card:nth-child(4) { animation-delay: 0.4s; }
+
+.section.active .tree-node:nth-child(1) { animation-delay: 0.1s; }
+.section.active .tree-node:nth-child(2) { animation-delay: 0.2s; }
+.section.active .tree-node:nth-child(3) { animation-delay: 0.3s; }
+.section.active .tree-node:nth-child(4) { animation-delay: 0.4s; }
+.section.active .tree-node:nth-child(5) { animation-delay: 0.5s; }
+.section.active .tree-node:nth-child(6) { animation-delay: 0.6s; }
+
+.section.active .instrument-card:nth-child(odd) { animation-delay: 0.1s; }
+.section.active .instrument-card:nth-child(even) { animation-delay: 0.2s; }
+
+/* ============ 滚动条美化 ============ */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--primary-light), var(--primary));
+}
